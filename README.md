@@ -3,17 +3,17 @@
 React + Vite + TypeScript portfolio starter for Reuben Mokonyane Kgobe, using Supabase for projects, services and admin authentication.
 
 ## Included
-- Responsive dark navy/electric blue portfolio with logo, animated hero, about, services, skills, portfolio filtering and contact form
+- Responsive dark navy/electric blue portfolio with logo, animated hero, about, services, skills, portfolio filtering and WhatsApp contact
 - Supabase-driven project/service reads with honest demo fallback cards if Supabase is not configured
 - WhatsApp-only contact CTA; no contact form or inquiry collection
-- Admin login via Supabase Auth; portfolio project add/delete
+- Admin login via Supabase Auth and the `admin_users` allow-list; project and service create/edit/publish/delete
 - SQL schema and RLS policies in `supabase/migrations/001_initial_schema.sql`
 - SEO title/description, responsive menu and light/dark theme toggle
 
 ## Run locally
 1. Install Node.js 20+.
 2. `npm install`
-3. Copy `.env.example` to `.env` and add Supabase project URL and anon key.
+3. Add the Supabase project URL and anon key to your local `.env` file.
 4. `npm run dev`
 5. `npm run build` for production verification.
 
@@ -28,7 +28,8 @@ React + Vite + TypeScript portfolio starter for Reuben Mokonyane Kgobe, using Su
 ## Security notes
 - The service-role key must never be used in browser code or Vite env variables.
 - RLS is enabled on all listed tables. The `admin_users` allow-list plus Supabase Auth is used to gate admin access.
-- - Admin dashboard is a functional starter, not a full CMS: project add/delete are present. Project edit, service CRUD and image upload are not yet implemented in this starter.
+- The admin dashboard checks the authenticated user against the `admin_users` allow-list. Supabase RLS remains the security boundary for all content operations.
+- The dashboard supports project and service create, edit, publish/active status, and delete. Project image URLs can be entered manually; Storage upload is not implemented.
 - Review Supabase policies and test with anon, normal authenticated, and admin accounts before launch.
 
 ## Deploy
@@ -42,7 +43,7 @@ Build command `npm run build`, publish directory `dist`; configure SPA redirect 
 ## Personal details in this starter
 - Reuben Mokonyane Kgobe
 - Software Developer | Web Developer
-- Pretoria, South Africa
+- Moloto near Kwa-Mhlanga, Mpumalanga, South Africa
 - Phone / WhatsApp: +27 61 489 3124
 - Qualifications: Diploma in Systems Development; Advanced Diploma in Applications Development
 - Developing websites since 2020
