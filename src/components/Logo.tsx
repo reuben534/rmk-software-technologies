@@ -1,0 +1,1 @@
+export default function Logo(){return <a href="/" className="brand" aria-label="RMK Technologies home"><img src="/rmk_logo.webp" alt="RMK Technologies logo"/><span>RMK <b>TECHNOLOGIES</b></span></a>}

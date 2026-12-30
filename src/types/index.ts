@@ -1,0 +1,3 @@
+export type Project = { id:string; title:string; description:string; image_url:string|null; technologies:string[]; github_url:string|null; demo_url:string|null; category:string; published?:boolean }
+export type Service = { id:string; title:string; description:string; icon:string|null; active?:boolean }
+export type Inquiry = { id:string; full_name:string; email:string; phone:string|null; service:string; budget:string|null; message:string; status:'new'|'in_progress'|'completed'; created_at:string }
